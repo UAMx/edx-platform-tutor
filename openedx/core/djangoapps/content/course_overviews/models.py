@@ -319,6 +319,11 @@ class CourseOverview(TimeStampedModel):
                     with transaction.atomic():
                         course_overview.save()
                         # Remove and recreate all the course tabs
+
+                        # UAMx: Changes to show progress bar in old courses
+                        # so that the progress bar is shown in all courses, 
+                        # even if the course was created before the progress bar feature was added.
+                        # See https://github.com/UAMx/edx-platform-tutor/issues/4
                         CourseOverviewTab.objects.filter(course_overview=course_overview).delete()
                         CourseOverviewTab.objects.bulk_create([
                             CourseOverviewTab(
